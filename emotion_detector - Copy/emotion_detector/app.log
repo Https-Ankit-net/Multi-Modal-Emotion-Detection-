@@ -1,0 +1,26 @@
+nohup: ignoring input
+2025-10-25 07:09:47.875698: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+2025-10-25 07:09:47.876069: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-10-25 07:09:47.936491: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-10-25 07:09:49.572113: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-10-25 07:09:49.573161: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+2025-10-25 07:09:50.892441: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+[Speech Model] Speech model loaded successfully.
+[Flask] Starting Emotion Detection Web Application...
+[Flask] Listening on http://localhost:5000
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://169.254.0.21:5000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 286-437-584
+10.177.253.1 - - [25/Oct/2025 07:10:03] "HEAD / HTTP/1.1" 200 -
+10.177.253.1 - - [25/Oct/2025 07:10:03] "GET / HTTP/1.1" 200 -
+10.177.253.1 - - [25/Oct/2025 07:10:04] "GET / HTTP/1.1" 200 -
+10.177.253.1 - - [25/Oct/2025 07:10:04] "GET /static/style.css HTTP/1.1" 200 -
+10.177.253.1 - - [25/Oct/2025 07:10:04] "GET /static/script.js HTTP/1.1" 200 -

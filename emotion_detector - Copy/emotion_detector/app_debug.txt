@@ -1,0 +1,2 @@
+DEBUG APP: User 1 has 1 predictions
+ - Pred: 1, User: 1, Emotion: happy

@@ -1,0 +1,28 @@
+DEBUG: User ID: 1
+DEBUG: Prediction created with ID: 1 for User ID: 1
+DEBUG: Prediction 'happy' MISSING
+DEBUG: Content snippet:
+right: 10px;">Home</a>
+            <a href="/logout" class="btn btn-secondary"
+                style="padding: 5px 10px; font-size: 0.9rem;">Logout</a>
+        </div>
+
+        <h1>User Dashboard</h1>
+
+        <div class="main-content">
+            <!-- Profile Section -->
+            <div class="section">
+                <div class="card profile-card">
+                    <h2>Profile</h2>
+                    <div class="profile-image-container">
+                        
+                        <div class="profile-placeholder">No Photo</div>
+                        
+                    </div>
+                    <div class="profile-details">
+                        <p><strong>Name:</strong> Dashboard Tester</p>
+                        <p><strong>Email:</strong> dashboard_test@example.com</p>
+                        <p><strong>Profession:</strong> Tester</p>
+                        <p><strong>Age:</strong> None</p>
+                        <p><strong>Phone:</strong> None</p>
+             

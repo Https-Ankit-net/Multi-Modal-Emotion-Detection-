@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-controls" style="text-align: right; margin-bottom: 20px;">
+            {% if current_user.is_authenticated %}
+            <span style="color: white; margin-right: 15px;">Welcome, {{ current_user.name }}</span>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary"
+                style="padding: 5px 10px; font-size: 0.9rem; margin-right: 10px;">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary"
+                style="padding: 5px 10px; font-size: 0.9rem;">Logout</a>
+            {% endif %}
+        </div>
+        <h1>Emotion Detection System</h1>
+        <p class="subtitle">Analyze emotions through facial recognition and speech analysis</p>
+
+        <div class="main-content">
+            {% if current_user.is_authenticated %}
+            <!-- Facial Emotion Detection Section -->
+            <div class="section">
+                <div class="card">
+                    <h2>Facial Emotion Detection</h2>
+
+                    <!-- Camera Feed Display -->
+                    <div class="camera-container">
+                        <video id="cameraFeed" autoplay playsinline></video>
+                        <canvas id="cameraCanvas" style="display: none;"></canvas>
+                        <div id="emotionDisplay" class="emotion-display">
+                            <p>Waiting for camera...</p>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="button-group">
+                        <button id="startCameraBtn" class="btn btn-primary">Start Camera</button>
+                        <button id="stopCameraBtn" class="btn btn-secondary" disabled>Stop Camera</button>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="startPredictingBtn" class="btn btn-primary" disabled>Start Predicting</button>
+                        <button id="stopPredictingBtn" class="btn btn-secondary" disabled>Stop Predicting</button>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="uploadImageBtn" class="btn btn-secondary">Upload Image</button>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- Results -->
+                    <div id="faceResults" class="results hidden">
+                        <h3>Detection Result</h3>
+                        <p>Detected Emotion: <strong id="faceEmotion">-</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speech Emotion Detection Section -->
+            <div class="section">
+                <div class="card">
+                    <h2>Speech Emotion Detection</h2>
+
+                    <!-- Audio Waveform Visualization -->
+                    <div class="audio-container">
+                        <canvas id="audioCanvas" class="audio-canvas"></canvas>
+                        <div id="audioStatus" class="audio-status">
+                            <p>No audio loaded</p>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="button-group">
+                        <button id="uploadAudioBtn" class="btn btn-primary">Upload Audio</button>
+                        <input type="file" id="audioInput" accept="audio/*" style="display: none;">
+                    </div>
+
+                    <div class="button-group">
+                        <button id="analyzeAudioBtn" class="btn btn-primary" disabled>Analyze Audio</button>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="speechResults" class="results hidden">
+                        <h3>Detection Result</h3>
+                        <p>Detected Emotion: <strong id="speechEmotion">-</strong></p>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- Guest Landing Section -->
+            <div class="landing-hero" style="grid-column: span 2;">
+                <h2>Unlock the Power of Emotion AI</h2>
+                <p>Join our platform to analyze facial expressions and speech patterns in real-time. Track your
+                    emotional journey with our advanced prediction history.</p>
+                <div class="landing-buttons">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary"
+                        style="padding: 15px 30px; font-size: 1.1rem;">Login to Start</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-secondary"
+                        style="padding: 15px 30px; font-size: 1.1rem;">Create Account</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Status Bar -->
+        <div id="statusBar" class="status-bar">
+            <p id="statusMessage">Ready</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

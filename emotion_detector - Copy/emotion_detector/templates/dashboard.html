@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Emotion Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-controls" style="text-align: right; margin-bottom: 20px;">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary"
+                style="padding: 5px 10px; font-size: 0.9rem; margin-right: 10px;">Home</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary"
+                style="padding: 5px 10px; font-size: 0.9rem;">Logout</a>
+        </div>
+
+        <h1>User Dashboard</h1>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="alert">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+        <div class="main-content">
+            <!-- Profile Section -->
+            <div class="section">
+                <div class="card profile-card">
+                    <h2>Profile</h2>
+                    <div class="profile-image-container">
+                        {% if current_user.photo_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + current_user.photo_filename) }}"
+                            alt="Profile Photo" class="profile-img">
+                        {% else %}
+                        <div class="profile-placeholder">No Photo</div>
+                        {% endif %}
+                    </div>
+                    <div class="profile-details">
+                        <p><strong>Name:</strong> {{ current_user.name }}</p>
+                        <p><strong>Email:</strong> {{ current_user.email }}</p>
+                        <p><strong>Profession:</strong> {{ current_user.profession }}</p>
+                        <p><strong>Age:</strong> {{ current_user.age }}</p>
+                        <p><strong>Phone:</strong> {{ current_user.phone }}</p>
+                        <a href="{{ url_for('edit_profile') }}" class="btn btn-primary"
+                            style="margin-top: 15px; display: inline-block; font-size: 0.9rem; padding: 8px 15px;">Edit
+                            Profile</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="section" style="grid-column: span 1;">
+                <div class="card history-card">
+                    <h2>Prediction History</h2>
+                    {% if predictions %}
+                    <div class="table-responsive">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Emotion</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pred in predictions %}
+                                <tr>
+                                    <td>{{ pred.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>
+                                        <span
+                                            class="badge {{ 'badge-face' if pred.prediction_type == 'face' else 'badge-audio' }}">
+                                            {{ pred.prediction_type|title }}
+                                        </span>
+                                    </td>
+                                    <td><strong>{{ pred.emotion|title }}</strong></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-center">No predictions yet. <a href="{{ url_for('index') }}">Start analyzing!</a></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
